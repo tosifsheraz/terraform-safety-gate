@@ -1,0 +1,4 @@
+# Require Tosif to review changes to CI/CD, Docker, and Action definitions
+/.github/ @tosifsheraz
+/Dockerfile @tosifsheraz
+/action.yml @tosifsheraz
