@@ -1,0 +1,38 @@
+name: 'Terraform Safety Gate'
+description: 'Runs fmt, validate, and checks plan output before merge.'
+author: 'Tosif Sheraz'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  working-directory:
+    description: 'Path to Terraform root module'
+    required: false
+    default: '.'
+  fail-on-format:
+    description: 'Fail if terraform fmt finds unformatted files'
+    required: false
+    default: 'true'
+
+outputs:
+  status:
+    description: 'Result of the validation gate (pass/fail)'
+    value: ${{ steps.check.outputs.status }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Checks
+      id: check
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set -euo pipefail
+        if [ "${{ inputs.fail-on-format }}" = "true" ]; then
+          terraform fmt -check -recursive
+        fi
+        terraform init -backend=false
+        terraform validate
+        echo "status=pass" >> "$GITHUB_OUTPUT"

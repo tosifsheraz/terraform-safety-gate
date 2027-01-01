@@ -1,0 +1,45 @@
+name: Test Action
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test-terraform-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Create sample Terraform config
+        run: |
+          mkdir -p test-tf
+          cat << 'TF' > test-tf/main.tf
+          terraform {
+            required_version = ">= 1.5.0"
+          }
+
+          output "hello" {
+            value = "terraform-safety-gate-ok"
+          }
+          TF
+
+      - name: Run Terraform Safety Gate
+        id: gate
+        uses: ./
+        with:
+          working-directory: test-tf
+          fail-on-format: 'true'
+
+      - name: Verify output
+        run: |
+          echo "Gate status: ${{ steps.gate.outputs.status }}"
+          test "${{ steps.gate.outputs.status }}" = "pass"
