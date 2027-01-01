@@ -1,5 +1,8 @@
 # Terraform Safety Gate
 
+![Test Action](https://github.com/tosifsheraz/terraform-safety-gate/actions/workflows/test.yml/badge.svg)
+![GitHub Release](https://img.shields.io/github/v/release/tosifsheraz/terraform-safety-gate)
+
 A lightweight composite GitHub Action that validates Terraform code (`fmt` and `validate`) before changes are merged.
 
 ## Usage
