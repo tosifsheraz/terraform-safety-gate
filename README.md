@@ -1,5 +1,6 @@
 # Terraform Safety Gate
 
+![Docker Build & Push](https://github.com/tosifsheraz/terraform-safety-gate/actions/workflows/docker.yml/badge.svg)
 ![Test Action](https://github.com/tosifsheraz/terraform-safety-gate/actions/workflows/test.yml/badge.svg)
 ![GitHub Release](https://img.shields.io/github/v/release/tosifsheraz/terraform-safety-gate)
 
