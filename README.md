@@ -15,7 +15,7 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
       - name: Run Terraform Safety Gate
         id: gate
-        uses: YOUR_GITHUB_USERNAME/terraform-safety-gate@v1.0.0
+        uses: tosifsheraz/terraform-safety-gate@v1.0.0
         with:
           working-directory: '.'
           fail-on-format: 'true'
